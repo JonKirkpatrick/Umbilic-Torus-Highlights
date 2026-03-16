@@ -1,0 +1,211 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage{amsmath}
+\usepackage{bigints}
+\usepackage{mathtools}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{pgfplots}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{bm}
+\usepackage{esdiff}
+\usetikzlibrary{positioning}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{float}
+\usepackage{makecell}
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\renewcommand{\arraystretch}{1.4}
+\newcommand{\convop}[1]{\mathbin{\overset{\text{#1}}{\ast}}}
+\newcommand{\poolop}[1]{\mathbin{\overset{\text{#1}}{\vee}}}
+
+
+
+\begin{document}
+	\begin{titlepage}
+		% --- Background image ---
+		\AddToShipoutPictureBG*{%
+			\AtPageLowerLeft{%
+				\includegraphics[width=\paperwidth]{Torus_Knot_Final}%
+			}%
+		}
+		\hspace{0pt}
+		\vfill         
+		\centering
+		{\scshape\LARGE From Paper to Parameters \par}
+		\vspace{1cm}
+		{\scshape\Large Constructing Twisted Developable Bands \par}
+		\vspace{1.5cm}
+		{\huge\bfseries A Summary of the Math\par}
+		\vspace{2cm}
+		\vfill
+		{\Large\textit{Jonathan Kirkpatrick}\par}
+		\hspace{0pt}
+		{\large \today\par}
+	\end{titlepage}
+	\section*{Introduction}
+	Quite some time ago, a particular surface occurred to me, it seemed exotic, yet still the sort of thing that would permit construction from paper.  Without recourse to rigour, I wanted to see if I could actually build it.  The final shape is essentially a triangular prism with a twist of $\frac{2\pi}{3}$ then bent around in a circle to meet itself.  Once conjured into the mind, we see it's a manifold with exactly one face and one edge.  In fact, it is precisely the graphic we see on the title page above.  What lead me to believe such a thing could be constructed from paper was the observation that it seems to be, on some level, just a strip cut from a continuously changing cone.  A cone can be constructed from paper and if it's continuously changing, we can just average the change at several discrete positions, continuing to add sections until it finally closes and Bob's your uncle.
+	
+	I achieved an initial construction by considering such a collection of flattened cones and splicing portions of them together to obtain a course approximation of the desired planar net.  I then averaged the curves using B\'ezier constructions in Inkscape.  The result was a modest success.  On the sheet of paper it resembled an 'S' shape that just didn't know when to end; it looped over itself and continued off the page.  With the spine thus developed, by dint of much effort, I was able to coax an SVG graphic to follow the constructed path and owing to the self intersection, it was necessary to split it into two separate pieces.  From here it was just a matter of printing my pieces onto sturdy paper, carefully cutting them out and stitching the mating edge sections together.
+	
+	This served my immediate purpose, and I produced several prototypes to confirm that the geometry behaved as expected.  I then set the problem aside for a number of years, though I was never entirely satisfied that the matter had been properly settled.  What follows is a brief outline of the mathematics that more faithfully describes my intended manifold and it's extended family.
+	\section*{This Wasn't the Right Mental Model}
+	Thinking about my surface as a twisted prism bent into a ring, while easy to visualize, introduces a characteristic that should actually prevent its construction from paper.  It was only because I was roughly approximating a fairly gentle and consistent curvature that I ended up with a physical object I could hold.  Such a manifold does not have zero Gaussian curvature everywhere, a necessary condition for it to be developable.  That is to say, there a places on its surface where it would need to bend in two different directions simultaneously.  Paper, does not permit such bends as it cannot stretch or compress itself.  While I didn't know it at the time, my surface actually approximated a developable band on a (1,3) torus knot, and the paper net I had produced from averaging cones was approximately its planar development.  In the idealized form of my bent and twisted prism, we can think of the construction in two steps, first we take our prism and apply a $\frac{2\pi}{3}$ twist to it.  This leaves the ruling direction always binormal to the surface normal and tangent however the point of contact with a hypothetical inscribed cylinder would follow a helical path and would not be parallel to the surface tangent anywhere; already this ceases to be developable.  When we then bend our prism around to close, the rulings remain everywhere in that same binormal resulting from the surface tangent and normal despite the path of contact on our inscribed torus following a (1,3) knot.  For this reason, our paper would have to stretch if it was to remain in contact with the path.
+	\section*{A Better Way}
+	I telegraphed this pretty clearly in the last section, but it is worth reiterating that the correct mental model is of a torus knot rather than a prism.  We may not be as well equipped to conjure a mental image of the manifold we will construct from paper, but at least the math to build such a band is completely tractable.  We will need to ensure our rulings lay orthogonal to the path within the surface tangent plane of the torus.  To ensure this is the case, we can begin to think about this as a sort of kinematics problem where velocity and acceleration occur with respect to $\theta$ rather than time.  We will come to discover some interesting properties regarding the width of our band and the asymmetry of it's spine with respect to the left and right boundaries, but first we must define our spine.
+	\section*{Parameterizing the Curve}
+	My previous attempts have been characterized by tracing a \textit{spine}: a central line corresponding to the development of the single face of the band through iterative averages entirely in 2 dimensions.  To get a better handle on things, it seemed appropriate to instead start with the actual object we want and only then try to map it into $\mathbb{R}^2$.  In $\mathbb{R}^3$, this construction follows a helical curve inscribed on a torus.  Define $R$ as the major radius of the torus, $r$ the minor radius and $\frac{p}{q}$ is the ratio of the twist.  Provided $p$ and $q$ are coprime, the helix will require exactly $q$ rotations before closure and on each rotation, the twist will advance by exactly $\frac{p}{q}$ about the minor radius.  As a function of $\theta$, this path may be described by the following map:
+	\[
+	f : \mathbb{R} \to \mathbb{R}^3,
+	\qquad
+	f(\theta)
+	=
+	\begin{pmatrix}
+		\left(R + r\cos\left(\theta\frac{p}{q}\right)\right)\cos\theta \\
+		\left(R + r\cos\left(\theta\frac{p}{q}\right)\right)\sin\theta \\
+		r\sin\left(\theta\frac{p}{q}\right)
+	\end{pmatrix}
+	\]
+	This is the standard parameterization of a $(p,q)$ torus knot.  Once again, if $p$ and $q$ are integers and coprime, this curve is closed with period $2q\pi$.  That is to say, $f(\theta)=f(\theta + 2q\pi)$ for all $\theta\in\mathbb{R}$.  We immediately see, that we are going to be repeating the same expressions a fair bit, so we might as well replace them immediately.
+	\[
+		k=\frac{p}{q},\quad R(\theta)=R+r\cos\left(k\theta\right)
+	\]
+	Now we can move onto the speed as a function of $\theta$.  We have many different approaches available to us, from the 2-norm of the velocity to using the angle it makes with the surface tangent, but the easiest of all might just be the 2-norm of meridional and longitudinal components of the velocity.  The meridional component is a constant and the longitudinal component is simply the current radius at $\theta$.
+	\[
+		V(\theta) = \sqrt{R(\theta)^2+r^2k^2}
+	\]
+	The position on the torus as a function of $\theta$.
+	\begin{align*}
+		s_x(\theta)&=R(\theta)\cos(\theta)\\
+		s_y(\theta)&=R(\theta)\sin(\theta)\\
+		s_z(\theta)&=r\sin\left(k\theta\right)\\
+		\mathbf{s}&=\langle s_x,s_y,s_z \rangle\\
+	\end{align*}
+	The velocity with respect to $\theta$.
+	\begin{align*}
+		v_x(\theta)&=-ks_z(\theta)\cos(\theta)-R(\theta)\sin(\theta)\\
+		v_y(\theta)&=-ks_z(\theta)\sin(\theta)+R(\theta)\cos(\theta)\\
+		v_z(\theta)&=k(R(\theta)-R)\\
+		\mathbf{v}&=\langle v_x,v_y,v_z \rangle
+	\end{align*}
+	The acceleration with respect to $\theta$.
+	\begin{align*}
+		a_x(\theta)&=2ks_z(\theta)\sin(\theta)+(Rk^2-(k^2+1)R(\theta))\cos(\theta)\\
+		a_y(\theta)&=-2ks_z(\theta)\cos(\theta)+(Rk^2-(k^2+1)R(\theta))\sin(\theta)\\
+		a_z(\theta)&=-k^2s_z(\theta)\\
+		\mathbf{a}&=\langle a_x,a_y,a_z \rangle
+	\end{align*}
+	The unit normal with respect to $\theta$.
+	\begin{align*}
+		n_x(\theta)&=\frac{(R(\theta)-R)\cos(\theta)}{r}\\
+		n_y(\theta)&=\frac{(R(\theta)-R)\sin(\theta)}{r}\\
+		n_z(\theta)&=\frac{s_z(\theta)}{r}\\
+		\mathbf{n}&=\langle n_x,n_y,n_z \rangle
+	\end{align*}
+	The unit binormal with respect to $\theta$.
+	\begin{align*}
+		b_x(\theta)&=(R(\theta)s_z(\theta)\cos(\theta)-kr^2\sin(\theta))(rV(\theta))^{-1}\\
+		b_y(\theta)&=(R(\theta)s_z(\theta)\sin(\theta)+kr^2\cos(\theta))(rV(\theta))^{-1}\\
+		b_z(\theta)&=(-R(\theta)(R(\theta)-R))(rV(\theta))^{-1}\\
+		\mathbf{b}&=\langle b_x,b_y,b_z \rangle
+	\end{align*}
+	The torsion ($\tau$) with respect to $\theta$.
+	\[
+		\tau(\theta)=\frac{k(k^2+1)R-k\cos(k\theta)(R(\theta)+R)}{V(\theta)^2}
+	\]
+	The curvature ($\kappa$) as a function of $\theta$.
+	\[
+		\kappa(\theta)=A'(\theta)=\frac{\det[\mathbf{v}\;\mathbf{a}\;\mathbf{n}]}{V(\theta)^2}=\frac{\sin(k\theta)(R(\theta)^2+2k^2r^2)}{R(\theta)^2+k^2r^2}
+	\]
+	For our planar net, we will need to consider accumulated curvature, so after a little bit of messing around, we arrive at the indefinite integral of curvature:
+	\[
+		A(\theta)=(kr)^{-1}\left(R(\theta)+kr\arctan\left(\frac{R(\theta)}{kr}\right)\right)+C
+	\]
+	We haven't yet required the binormal or torsion explicitly, but we do have a very nice mapping from $\mathbb{R}\to\mathbb{R}^2$ for the actual 2D path we're after:
+	\[
+	P : \mathbb{R} \to \mathbb{R}^2,
+	\qquad
+	P(\theta)
+	=
+	\begin{pmatrix}
+		\int_{0}^{\theta}V(\theta)\cos(A(\theta)-A(0))\\
+		\int_{0}^{\theta}V(\theta)\sin(A(\theta)-A(0))\\
+	\end{pmatrix}
+	\]
+	In previous iterations, I had left this as nested integrals instead of expressing the accumulated curvature in its present closed form.  While either approach would be perfectly legitimate, it was cumbersome nesting numerical solvers and seemed more computationally expensive than is strictly required.  Additionally, subtracting $A(0)$ is more of an aesthetic choice than strictly necessary if we are only concerned with the shape of the path rather than any mathematical properties of it that might rely on its particular orientation in $\mathbb{R}^2$.
+	
+	At this point, we have our actual path in 2 dimensions corresponding to the original torus knot, but it's worth noting that the path is quasi-periodic.  Owing to its holonomy, we can define a vector $\Delta=P(2q\pi)-P(0)$ such that for any $\theta$, we need only compute between 0 and $2q\pi$ allowing integer multiples of $\Delta$ to translate the repeated path and allow us to determine the coordinates for any value of $\theta=a\Delta+\phi$ we may be interested in.  As we will see when we discuss the width of our band, having this quasi-periodicity will be a boon.
+	\section*{A Surprisingly Non-Uniform, Asymmetric Width}
+	I have spilled much ink in private trying to understand the width of the band necessary for the developed surface to in fact produce a manifold.  I was labouring under the assumption that there would be a uniform width such that the path remained everywhere equidistant from the edges; that somehow, this surface was very much like the original prism construction I had initially considered, but with the added benefit of being developable.  I found some likely candidates, but when I would set about proving this was the cuspidal edge of the developable surface, I couldn't seem to find my footing; everything I tried required assumptions I wasn't comfortable making.  Eventually, I turned to the binormal as a way to tease out my hypothetical symmetric uniform width.  By picking a point and extending a line along its ruling there must be another pair of points on its two adjacent surfaces whose lines extending from their rulings intersect this one.  The distance between these intersections will be the width of the band.  Sounds simple.
+	
+	While conceptually, this is easily stated, we do have to understand where this additional pair of points actually live.  In the twisted prism construction, it would have been easy.  The frame is normal to the tangent everywhere, so the neighbouring sections of the band would simply be some multiple of $2\pi$ from the first.  In this construction, the velocity is always at some angle off the surface tangent of the inscribed torus and even the angle isn't constant.  So the binormals, or ruling directions, won't line up exactly across multiples of $2\pi$.  It's altogether possible that with enough effort we could arrive at a function of $\theta$ to locate the forward and backward neighbours of $\mathbf{s}(\theta)$ such that their rulings would meet, but in the interest of completing this exploration some day, we will just numerically solve for our offsets.  To find the section of surface adjacent to this one, we consider the following:
+	\[
+		\exists\, m \in \mathbb{Z} | mp\equiv 1 \mod q
+	\]
+	This is the ``step size" we take to arrive at the same position on a neighbouring part of the surface.  We will move forward by $m2\pi$ to arrive at the next part of the band and backward to reach the previous neighbour.  For all but the most twisted of knots, this will land us somewhere near where the rulings will intersect within some tolerance.  In software, we use the Brent method to figure out how far we must move on our neighbouring surfaces until the ruling lines intersect, then we solve for the location of the intersection; it's essentially just a very efficient implementation of the method of least squares.  Since we don't have a continuous function to locate these offsets, we simply perform this same operation on each discrete $\theta$ in our dense sample of values.  It may sound like a lot of computation, but in practice it is actually negligible.
+	
+	Here's where the plot thickens.  I fully believed this was more of a one time diagnostic to collect enough data to either prove what the uniform width should be, or to develop a heuristic with enough fidelity to approximate it for the purposes of paper construction.  In truth, we actually could have done that and for the sorts of knots that are feasible to physically construct in the first place, it would have been fine.  What piqued my interest was that (a) the forward and rearward distance weren't equal and they were different enough that it couldn't be put down to numerical error and (b) that the sum of the forward and aft directions was not uniform.  We're talking about tiny discrepancies, but statistically significant.  They're in phase with the velocity and they suggested a possibly fruitful direction to explore.
+	\section*{What if a Torus Knot Doesn't Live on a Torus?}
+	Throughout this entire exploration, I've felt a tension.  The knot being traced along the surface of a torus feels like it should be a finite composition of elementary harmonics.  Yet, in order to flatten it out, I am forced to contend with numerical integration and despite my many attempts at binomial expansion and Fourier series, I always need just one more term.  For what I'm trying to construct, I absolutely could approximate it, but a nice closed form always seems so tantalizingly close.  Looking at the plots of $P_x(\theta)$ and $P_y(\theta)$ in isolation, and subtracting the holonomy vector $\Delta$ we defined earlier, the path looks so very close to a composition of elementary trig functions until you start pushing $r$ close to $R$, exaggerating the forces at play.  The particularly evil part of the whole assembly is $V(\theta)$.  We've managed to tame the curvature nicely by finding a closed form for its indefinite integral, but the speed might as well be elliptic.  It almost seems that if we let the ``centreline" lift from the surface of the torus and actually occupy the centre of the band, maybe, just maybe all the troubles with $V(\theta)$ might collapse.
+	\begin{center}
+		\includegraphics[width=0.75\paperwidth]{A_Test_Better}
+	\end{center}
+	\newpage
+	\appendix
+	\section{Glossary}
+	The definitions herein are specific to this work and may not be faithful to their formal usage elsewhere.  I've tried to keep them broadly consistent with their typical usage, but should be considered informal and pragmatic.
+	\begin{description}
+		\item[band]
+		A strip-like surface topologically equivalent to a rectangle, possibly with identifications or twists applied along one direction.  In this work, a band refers to a narrow surface generated by sweeping a line segment along a curve, with the segment remaining everywhere tangent to the surface.
+		
+		Informally, a band is a strip-like surface with a well-defined centreline and finite width.
+		
+		\item[centreline (spine)]
+		The \textit{centreline} or \textit{spine} of a band is a distinguished curve running longitudinally through the surface, equidistant from its boundaries (or so I thought).  It serves as the geometric reference along which the band is constructed and parameterized.
+		
+		Throughout this work, the geometry of the band is derived from the properties of its centreline.
+
+		\item[developable]
+		A surface with zero Gaussian curvature, which may be flattened into the plane without distortion of intrinsic distances.  Equivalently, a developable surface is one that may be constructed from the plane by bending alone.  Common examples include planes, cyclinders, cones and surfaces formed by rulings along a curve.
+		
+		\item[Gaussian curvature]
+		\textit{Gaussian curvature} is an intrinsic measure of curvature at a point on a surface, defined as the product of the surface's two principal curvatures at that point.
+		
+		A surface has zero Gaussian curvature if and only if it may be flattened into the plane without stretching or compression of intrinsic distances.  Such surfaces are locally isometric to the plane.
+		
+		In this work, the vanishing Gaussian curvature characterizes the bands under consideration as a developable surfaces and justifies the construction of planar nets.
+
+		\item[holonomy]
+		\textit{Holonomy} describes the net rotation accumulated by a local frame after being transported continuously along a closed path.  For developable surfaces, holonomy captures the discrepancy between local flatness and global closure.
+		
+		In this work, holonomy manifests as a net translational drift in planar developments despite periodicity of the spatial curve.
+
+		\item[local frame]
+		A \textit{local frame} is a smoothly varying set of basis vectors attached to each point along a curve or surface, typically consisting of tangent and normal directions.
+		
+		In this work, local frames are used to describe the orientation of the band and to track accumulated rotation along the centreline, particularly in discussions of twist and holonomy.
+		
+		\item[period / closure]
+		A curve is said to have \textit{period} $T$ if its parameterization satisfies $f(\theta + T) = f(\theta)$ for all $\theta$.  The curve is \textit{closed} if its image returns to its initial point after one period.
+		
+		In this work, closure refers to spacial closure in $\mathbb{R}^3$, which does not imply closure of the corresponding planar development.
+
+		\item[planar development]
+		A \textit{planar development} is a mapping of a developable surface into the plane that preserves intrinsic distances.  Such a mapping corresponds to flattening the surface without stretching or tearing.
+		
+		Planar developments of bands are not generally unique and may exhibit overlap or drift due to accumulated rotation along the surface.
+
+		\item[principal curvature]
+		At a given point on a smooth surface, the \textit{principal curvatures} are the maximum and minimum normal curvatures obtained by intersecting the surface with planes containing the surface normal at that point.
+		
+		These curvatures describe how the surface bends in orthogonal directions, and their product gives the Gaussian curvature.
+
+		\item[ruled surface]
+		A \textit{ruled surface} is a surface generated by sweeping a straight line (a \textit{ruling}) continuously through space.  At each point on the surface, there exists at least one straight line lying entirely within the surface.
+		
+		In this work, ruled surfaces arise naturally from bands constructed by attaching line segments along a prescribed space curve.
+	\end{description}
+\end{document}

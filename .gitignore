@@ -1,0 +1,22 @@
+# Python cache and environments
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+.env
+
+# Build and notebook artifacts
+*.log
+.ipynb_checkpoints/
+
+# Large binary source files not intended for this curated repo
+*.xcf
+*.blend1
+*.NEF
+*.pp3
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
