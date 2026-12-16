@@ -6,6 +6,7 @@ __pycache__/
 .venv/
 venv/
 .env
+.vscode/
 
 # Build and notebook artifacts
 *.log
@@ -20,3 +21,6 @@ venv/
 # OS/editor noise
 .DS_Store
 Thumbs.db
+
+# Resume mining artifact
+resume-bucket-mined.yaml
